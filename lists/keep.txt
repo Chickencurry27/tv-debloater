@@ -20,7 +20,6 @@ com.google.android.apps.tv.launcherx          # stock home, stays enabled as fal
 org.droidtv.homeintentresolver
 org.droidtv.leanbackcustomizer
 org.droidtv.oemtabprovider
-org.droidtv.upgradeapp                        # OTA updates
 com.mediatek.tv.systemupdater
 com.google.android.tv.remote.service
 com.google.android.tungsten.setupwraith       # disabled only if it steals Home (tested later)

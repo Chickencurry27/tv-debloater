@@ -9,3 +9,4 @@ com.phorus.playfi.softap
 io.mimi.sdk.service
 io.mimi.tvapp
 com.tpv.moments
+org.droidtv.upgradeapp                        # Philips software update popup (no more TV updates)
