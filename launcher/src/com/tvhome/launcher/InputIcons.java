@@ -5,10 +5,9 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.RectF;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 
-/** Small icons for named HDMI inputs, drawn in code so no logo files are bundled. */
+/** The TV and settings symbols, drawn in code. */
 final class InputIcons {
     private InputIcons() { }
 
@@ -20,27 +19,8 @@ final class InputIcons {
                 float w = getBounds().width(), h = getBounds().height();
                 c.save();
                 c.translate(getBounds().left, getBounds().top);
-                switch (key) {
-                    case "xbox": xbox(c, w, h); break;
-                    case "snes": snes(c, w, h); break;
-                    case "tv": tv(c, w, h); break;
-                    case "gear": gear(c, w, h); break;
-                    default: tile(c, w, h, key.substring(0, 1).toUpperCase(), 0xFF5B3FD0); break;
-                }
+                if ("gear".equals(key)) gear(c, w, h); else tv(c, w, h);
                 c.restore();
-            }
-
-            private void xbox(Canvas c, float w, float h) {
-                p.setStyle(Paint.Style.FILL);
-                p.setColor(0xFF107C10);
-                c.drawCircle(w / 2, h / 2, w / 2, p);
-                p.setStyle(Paint.Style.STROKE);
-                p.setColor(0xFFFFFFFF);
-                p.setStrokeWidth(w * 0.13f);
-                p.setStrokeCap(Paint.Cap.ROUND);
-                float a = w * 0.3f, b = w * 0.7f;
-                c.drawLine(a, a, b, b, p);
-                c.drawLine(b, a, a, b, p);
             }
 
             private void gear(Canvas c, float w, float h) {
@@ -58,36 +38,13 @@ final class InputIcons {
             }
 
             private void tv(Canvas c, float w, float h) {
-                // flat-screen TV: rounded screen on a short stand
-                p.setStyle(Paint.Style.FILL);
-                p.setColor(0xFF3A4A5C);
-                c.drawRoundRect(new RectF(0, h * 0.08f, w, h * 0.78f), w * 0.12f, w * 0.12f, p);
-                p.setColor(0xFF8FC8F5);
-                c.drawRoundRect(new RectF(w * 0.1f, h * 0.18f, w * 0.9f, h * 0.68f), w * 0.06f, w * 0.06f, p);
-                p.setColor(0xFF3A4A5C);
-                c.drawRect(w * 0.4f, h * 0.78f, w * 0.6f, h * 0.9f, p);
-                c.drawRoundRect(new RectF(w * 0.25f, h * 0.88f, w * 0.75f, h * 0.98f), w * 0.05f, w * 0.05f, p);
-            }
-
-            private void snes(Canvas c, float w, float h) {
-                // the four face buttons of the SNES pad: X blue (top), Y green (left), A red (right), B yellow (bottom)
-                p.setStyle(Paint.Style.FILL);
-                float r = w * 0.2f, cx = w / 2, cy = h / 2, o = w * 0.28f;
-                p.setColor(0xFF2F6FDB); c.drawCircle(cx, cy - o, r, p);
-                p.setColor(0xFF3DAA3D); c.drawCircle(cx - o, cy, r, p);
-                p.setColor(0xFFD93B3B); c.drawCircle(cx + o, cy, r, p);
-                p.setColor(0xFFF2C230); c.drawCircle(cx, cy + o, r, p);
-            }
-
-            private void tile(Canvas c, float w, float h, String letter, int color) {
-                p.setStyle(Paint.Style.FILL);
-                p.setColor(color);
-                c.drawRoundRect(new RectF(0, 0, w, h), w * 0.25f, w * 0.25f, p);
+                // flat-screen TV: white outline screen on a stand
+                p.setStyle(Paint.Style.STROKE);
                 p.setColor(0xFFFFFFFF);
-                p.setTextAlign(Paint.Align.CENTER);
-                p.setTypeface(Typeface.DEFAULT_BOLD);
-                p.setTextSize(h * 0.68f);
-                c.drawText(letter, w / 2, h / 2 - (p.ascent() + p.descent()) / 2, p);
+                p.setStrokeWidth(w * 0.09f);
+                p.setStrokeCap(Paint.Cap.ROUND);
+                c.drawRoundRect(new RectF(w * 0.05f, h * 0.14f, w * 0.95f, h * 0.73f), w * 0.09f, w * 0.09f, p);
+                c.drawLine(w * 0.32f, h * 0.9f, w * 0.68f, h * 0.9f, p);
             }
 
             @Override public void setAlpha(int a) { p.setAlpha(a); }

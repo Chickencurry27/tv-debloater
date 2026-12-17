@@ -43,11 +43,7 @@ final class DockView extends LinearLayout {
         setGravity(Gravity.CENTER_VERTICAL);
         setClipChildren(false);
         setClipToPadding(false);
-        setPadding((int) (16 * d), (int) (12 * d), (int) (16 * d), (int) (12 * d));
-        GradientDrawable bar = new GradientDrawable();
-        bar.setColor(0x40FFFFFF);
-        bar.setCornerRadius(20 * d);
-        setBackground(bar);
+        styleBar(this, d);
     }
 
     /** Rebuild tiles from what is installed right now. Returns the tile at index keep (or the first). */
@@ -82,32 +78,26 @@ final class DockView extends LinearLayout {
         tile.setFocusable(true);
         tile.setClickable(true);
         tile.setClipChildren(false);
-        tile.setBackground(tileBg(false));
+        tile.setBackground(tileBg(0xCC1B1B1F, d));
         LayoutParams lp = new LayoutParams(size, size);
         lp.setMargins((int) (5 * d), 0, (int) (5 * d), 0);
         tile.setLayoutParams(lp);
-        tile.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), 13 * d); }
-        });
-        tile.setClipToOutline(true);
-
         final boolean isSettings = SETTINGS.equals(e.pkg);
         Intent launch = isAppsButton ? launchIntent(pm, PLAY_STORE)
                 : isSettings ? new Intent(Settings.ACTION_SETTINGS) : launchIntent(pm, e.pkg);
         final boolean installed = launch != null;
-        final int baseColor = isAppsButton ? 0x66FFFFFF : 0xCC1B1B1F;
         final Intent intent = launch;
 
         if (isAppsButton) {
             tile.addView(centerText(ctx, "+", 30, 0xFFFFFFFF));
-            tile.setBackground(tileBg(false, 0x66FFFFFF));
+            tile.setBackground(tileBg(0x66FFFFFF, d));
         } else if (isSettings) {
             ImageView gear = new ImageView(ctx);
             gear.setImageDrawable(InputIcons.create("gear"));
             int pad = (int) (15 * d);
             gear.setPadding(pad, pad, pad, pad);
             tile.addView(gear, new FrameLayout.LayoutParams(-1, -1));
-            tile.setBackground(tileBg(false, 0x66FFFFFF));
+            tile.setBackground(tileBg(0x66FFFFFF, d));
         } else if (installed) {
             try {
                 Drawable icon = pm.getApplicationIcon(e.pkg);
@@ -134,13 +124,7 @@ final class DockView extends LinearLayout {
                 } catch (Exception ignored) { }
             }
         });
-        tile.setOnFocusChangeListener(new OnFocusChangeListener() {
-            @Override public void onFocusChange(View v, boolean has) {
-                v.animate().scaleX(has ? 1.18f : 1f).scaleY(has ? 1.18f : 1f).setDuration(120).start();
-                v.setElevation(has ? 12 * d : 0);
-                v.setForeground(has ? ring() : null);
-            }
-        });
+        styleFocus(tile, d);
         tiles.add(tile);
         addView(tile);
     }
@@ -160,21 +144,40 @@ final class DockView extends LinearLayout {
         return t;
     }
 
-    private GradientDrawable ring() {
+    /** The translucent bar behind a row of tiles. */
+    static void styleBar(View bar, float d) {
+        bar.setPadding((int) (16 * d), (int) (12 * d), (int) (16 * d), (int) (12 * d));
         GradientDrawable g = new GradientDrawable();
-        g.setColor(Color.TRANSPARENT);
-        g.setCornerRadius(13 * d);
+        g.setColor(0x40FFFFFF);
+        g.setCornerRadius(20 * d);
+        bar.setBackground(g);
+    }
+
+    /** Rounded corners, plus grow and white ring while focused. */
+    static void styleFocus(View tile, final float d) {
+        tile.setOutlineProvider(new ViewOutlineProvider() {
+            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), 13 * d); }
+        });
+        tile.setClipToOutline(true);
+        tile.setOnFocusChangeListener(new OnFocusChangeListener() {
+            @Override public void onFocusChange(View v, boolean has) {
+                v.animate().scaleX(has ? 1.18f : 1f).scaleY(has ? 1.18f : 1f).setDuration(120).start();
+                v.setElevation(has ? 12 * d : 0);
+                v.setForeground(has ? ring(d) : null);
+            }
+        });
+    }
+
+    private static GradientDrawable ring(float d) {
+        GradientDrawable g = tileBg(Color.TRANSPARENT, d);
         g.setStroke((int) (3 * d), Color.WHITE);
         return g;
     }
 
-    private GradientDrawable tileBg(boolean focused) { return tileBg(focused, 0xCC1B1B1F); }
-
-    private GradientDrawable tileBg(boolean focused, int color) {
+    static GradientDrawable tileBg(int color, float d) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(color);
         g.setCornerRadius(13 * d);
-        if (focused) g.setStroke((int) (2.5f * d), Color.WHITE);
         return g;
     }
 }

@@ -8,7 +8,7 @@ Nothing is uninstalled. Packages are disabled or suspended, every change is logg
 - `tools/backup.sh <serial>`: read-only snapshot (package lists, settings, home activity, props, memory) into `backup/<timestamp>/`.
 - `lists/`: `disable-clear.txt` (ads, telemetry, junk), `disable-approved.txt` (things the owner said yes to), `keep.txt` (never touched).
 - `tools/disable.sh <serial> <list>`: disables each package, one `pm` call per call, and logs it to `manifest/disabled.log`.
-- `launcher/`: plain-Android launcher, no network permission, no background service. Greeting and clock, HDMI pills (names and icons set in `InputsRow.java`), a dock of favourite apps (set in `HomeActivity.java`), an Apps button (Play Store) and a Settings gear. 12 nature wallpapers crossfade every 10 minutes.
+- `launcher/`: plain-Android launcher, no network permission, no background service. Greeting and clock, square HDMI tiles (ports, names and icons set in `InputsRow.java`; unlisted ports are hidden), a dock of favourite apps (set in `HomeActivity.java`), an Apps button (Play Store) and a Settings gear. 12 nature wallpapers crossfade every 10 minutes.
 - `launcher/build-and-install.sh [serial]`: builds with the Android SDK command-line tools (no Gradle) and installs.
 - `tools/get-wallpapers.py`: downloads the wallpapers from Wikimedia Commons; credits in `WALLPAPER-CREDITS.md`.
 
@@ -28,3 +28,6 @@ Last resort if the TV is unusable: unplug it for 30 seconds. A factory reset als
 - The remote's Menu key does not work here. The gear tile at the end of the dock opens TV Settings.
 - `adb` inside a `while read` loop swallows stdin. Scripts use `</dev/null`.
 - HDMI video can't be screenshotted (blank image), so inputs are checked by the active activity instead.
+
+## Logos
+The Xbox and SNES tile images come from Wikimedia Commons (`Xbox Logo.svg`, `Super Famicom logo.svg`). They are trademarks of Microsoft and Nintendo, used here only to label the inputs.
